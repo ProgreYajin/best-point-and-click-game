@@ -1,0 +1,28 @@
+/* The page is only a dark frame for the 16:9 canvas, letterboxed to fit any window. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #120c14;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  cursor: none;
+  touch-action: none;
+}
+
+/* Read aloud, never shown: the current objective, for screen readers. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
